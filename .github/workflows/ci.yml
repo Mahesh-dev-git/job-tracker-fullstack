@@ -57,3 +57,74 @@ jobs:
             echo "::error::Production build contains the development API URL"
             exit 1
           fi
+
+
+    deploy:
+    needs: [api, ui]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: job-tracker-ui/package-lock.json
+
+      - name: Publish API
+        run: dotnet publish JobTrackerAPI/JobTrackerAPI.csproj -c Release -o deploy/api
+
+      - name: Build UI
+        working-directory: job-tracker-ui
+        run: |
+          npm ci
+          npm run build
+
+      - name: Copy UI build
+        run: |
+          mkdir -p deploy/web
+          cp -r job-tracker-ui/dist/. deploy/web/
+
+      - name: Generate DB migration script
+        env:
+          ASPNETCORE_ENVIRONMENT: Production
+          ConnectionStrings__DefaultConnection: "Host=localhost;Database=dummy;Username=dummy;Password=dummy"
+          Jwt__Key: "dummy-key-only-used-for-script-generation-123456"
+        run: |
+          dotnet tool install --global dotnet-ef --version 8.*
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          mkdir -p deploy/db
+          dotnet ef migrations script --idempotent --project JobTrackerAPI/JobTrackerAPI.csproj -o deploy/db/schema.sql
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload to server
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key "$SSH_USER@$SSH_HOST" "rm -rf ~/deploy && mkdir -p ~/deploy"
+          scp -i ~/.ssh/deploy_key -r deploy/api deploy/web deploy/db "$SSH_USER@$SSH_HOST:~/deploy/"
+
+      - name: Run deploy script
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: ssh -i ~/.ssh/deploy_key "$SSH_USER@$SSH_HOST" "sudo /usr/local/bin/deploy-jobtracker.sh"
