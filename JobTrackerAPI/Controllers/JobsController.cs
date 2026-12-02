@@ -19,6 +19,11 @@ public class JobsController : ControllerBase
         _jobService = jobService;
     }
 
+    private int GetUserId()
+    {
+        return int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
+    }
+
 
     [HttpGet]
     public async Task<IActionResult> GetJobs(
@@ -47,7 +52,7 @@ public class JobsController : ControllerBase
 
     public async Task<IActionResult> UpdateJob(int id,Job job)
     {
-        var updated = await _jobService.UpdateJob(id, job);
+        var updated = await _jobService.UpdateJob(id, GetUserId(), job);
 
         if (updated == null)
             return NotFound();
@@ -60,7 +65,7 @@ public class JobsController : ControllerBase
 
     public async Task<IActionResult> DeleteJob(int id)
     {
-        var deleted = await _jobService.DeleteJob(id);
+        var deleted = await _jobService.DeleteJob(id, GetUserId());
 
         if (deleted == null)
             return NotFound();

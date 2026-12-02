@@ -1,13 +1,25 @@
 # .NET
 bin/
 obj/
+publish/
 *.user
 *.suo
+.vs/
 
 # React
 node_modules/
 dist/
 .env
+.env.local
+.env.*.local
+
+# Build / deployment output
+deploy/
+
+# Secrets — never commit
+*.pem
+*.key
+secrets.json
 
 # VS Code
 .vscode/
@@ -15,3 +27,7 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Archives
+*.rar
+*.zip

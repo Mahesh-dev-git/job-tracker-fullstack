@@ -1,12 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BCrypt.Net;
+using JobTrackerAPI.Data;
+using JobTrackerAPI.DTOs;
+using JobTrackerAPI.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using JobTrackerAPI.Data;
-using JobTrackerAPI.Models;
-using JobTrackerAPI.DTOs;
-using BCrypt.Net;
+
 
 [ApiController]
 [Route("api/[controller]")]
@@ -24,11 +26,19 @@ public class AuthController : ControllerBase
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterDto dto)
     {
+        var email = dto.Email.Trim().ToLower();
+
+        var emailExists = await _context.Users.AnyAsync(u => u.Email == email);
+
+        if (emailExists)
+            return Conflict("Email is already registered");
+
         var hashedPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
         var user = new User
         {
-            Email = dto.Email,
-            Password = hashedPassword
+            Email = email,
+            Password = hashedPassword,
+            Role = "User"
         };
 
         _context.Users.Add(user);
@@ -40,7 +50,8 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginDto dto)
     {
-        var user = _context.Users.FirstOrDefault(u => u.Email == dto.Email);
+        var email = dto.Email.Trim().ToLower();
+        var user = _context.Users.FirstOrDefault(u => u.Email == email);
 
         if (user == null)
             return Unauthorized("Invalid credentials");

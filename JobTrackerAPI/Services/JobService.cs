@@ -22,9 +22,9 @@ namespace JobTrackerAPI.Services
             return job;
         }
 
-        public async Task<Job> DeleteJob(int id)
+        public async Task<Job> DeleteJob(int id, int userId)
         {
-            var deleteJob = await _context.Jobs.FindAsync(id);
+            var deleteJob = await _context.Jobs.FirstOrDefaultAsync(j => j.Id == id && j.UserId == userId);
 
             if (deleteJob == null)
                 return null;
@@ -75,9 +75,9 @@ namespace JobTrackerAPI.Services
             }).ToList();
         }
 
-        public async Task<Job> UpdateJob(int id, Job job)
+        public async Task<Job> UpdateJob(int id,int userId,Job job)
         {
-            var existingJob = await _context.Jobs.FindAsync(id);
+            var existingJob = await _context.Jobs.FirstOrDefaultAsync(j => j.Id == id && j.UserId == userId);
 
             if (existingJob == null)
                 return null;

@@ -1,19 +1,24 @@
-
 import "./JobForm.css";
 import { useState, useEffect } from "react";
 
-function JobForm({ onCreate , editJob }) {
+const DEFAULT_STATUSES = ["Applied", "Interview", "Offer", "Rejected", "Closed"];
+
+function JobForm({ onCreate, editJob, onCancel, statuses = DEFAULT_STATUSES }) {
   const [company, setCompany] = useState("");
   const [position, setPosition] = useState("");
   const [status, setStatus] = useState("");
 
-     useEffect(() => {
-  if (editJob) {
-    setCompany(editJob.company);
-    setPosition(editJob.position);
-    setStatus(editJob.status);
-  }
-}, [editJob]);
+  useEffect(() => {
+    if (editJob) {
+      setCompany(editJob.company);
+      setPosition(editJob.position);
+      setStatus(editJob.status);
+    } else {
+      setCompany("");
+      setPosition("");
+      setStatus("");
+    }
+  }, [editJob]);
 
   const handleSubmit = () => {
     if (!company || !position || !status) {
@@ -30,43 +35,63 @@ function JobForm({ onCreate , editJob }) {
 
   return (
     <div className="job-form-card">
-      <h3 className="job-form-title">{editJob ? "Edit Job" : "Add Job"}</h3>
-      <form className="job-form" onSubmit={(e) => { e.preventDefault(); handleSubmit(); }}>
-        <div className="form-group">
+      <h3 className="job-form-title">{editJob ? "Edit job" : "Add job"}</h3>
+
+      <form
+        className="job-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSubmit();
+        }}
+      >
+        <label className="form-group">
+          <span className="form-label">Company</span>
           <input
             className="form-input"
             type="text"
-            placeholder="Company"
+            placeholder="e.g. Accenture"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
           />
-        </div>
-        <div className="form-group">
+        </label>
+
+        <label className="form-group">
+          <span className="form-label">Position</span>
           <input
             className="form-input"
             type="text"
-            placeholder="Position"
+            placeholder="e.g. Full Stack .NET Developer"
             value={position}
             onChange={(e) => setPosition(e.target.value)}
           />
-        </div>
+        </label>
+
         <div className="form-group">
-          <select
-            className="form-input form-select"
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-          >
-            <option value="">Select Status</option>
-            <option value="Applied">Applied</option>
-            <option value="Interview">Interview</option>
-            <option value="Offer">Offer</option>
-            <option value="Rejected">Rejected</option>
-            <option value="Closed">Closed</option>
-          </select>
+          <span className="form-label">Status</span>
+          <div className="status-chips" role="group" aria-label="Status">
+            {statuses.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={`status-chip ${status === s ? "selected" : ""}`}
+                aria-pressed={status === s}
+                onClick={() => setStatus(s)}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
         </div>
+
         <button className="form-submit-btn" type="submit">
-          {editJob ? "Update Job" : "Add Job"}
+          {editJob ? "Update job" : "Add job"}
         </button>
+
+        {editJob && onCancel && (
+          <button className="form-cancel-btn" type="button" onClick={onCancel}>
+            Cancel
+          </button>
+        )}
       </form>
     </div>
   );

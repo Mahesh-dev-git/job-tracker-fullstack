@@ -12,8 +12,8 @@ namespace JobTrackerAPI.Services.Interfaces
         int page,
     int pageSize);
         Task<Job> CreateJob(Job job);
-        Task<Job> UpdateJob(int id, Job job);
-        Task<Job> DeleteJob(int id);
+        Task<Job> UpdateJob(int id, int userId, Job job);
+        Task<Job> DeleteJob(int id, int userId);
 
         Task<List<JobDto>> GetJobsByUser(int userId);
 

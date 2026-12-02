@@ -8,25 +8,38 @@ function Login() {
   const navigate = useNavigate();
 
   const handleLogin = async () => {
-    // ...existing code...
-    console.log("Button Clicked");
-    try {
-      const res = await API.post("/auth/login", {
-        email,
-        password
-      });
-      console.log(res.data);
-      localStorage.setItem("token", res.data.token);
-      navigate("/dashboard");
-    } catch (error) {
-      console.error(error);
-      alert("Login failed");
+
+  // Validate first
+  if (!email || !password) {
+    alert("Enter all fields");
+    return;
+  }
+
+  console.log("Button Clicked");
+
+  try {
+    const res = await API.post("/auth/login", {
+      email,
+      password,
+    });
+
+    console.log("Login Response:", res.data);
+
+    localStorage.setItem("token", res.data.token);
+
+    navigate("/dashboard");
+
+  } catch (error) {
+    console.error("Login Error:", error);
+
+    if (error.response) {
+      console.log("Status:", error.response.status);
+      console.log("Data:", error.response.data);
     }
-    if (!email || !password) {
-      alert("Enter all fields");
-    }
-    console.log("Password:", password);
-  };
+
+    alert("Login failed");
+  }
+};
 
   return (
     <div className="login-bg">
