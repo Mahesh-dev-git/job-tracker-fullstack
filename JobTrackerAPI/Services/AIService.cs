@@ -1,7 +1,6 @@
 ﻿using JobTrackerAPI.DTOs;
 using JobTrackerAPI.Interface;
-//using JobTrackerAPI.Models.OpenAI;
-//using System.Net.Http.Headers;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using JobTrackerAPI.Models.Gemini;
@@ -21,17 +20,6 @@ namespace JobTrackerAPI.Services
 
         public async Task<AIAnalysisResponseDto> AnalyzeJobDescriptionAsync(JobDescriptionRequestDto request)
         {
-            var apiKey = _configuration["Gemini:ApiKey"];
-            var model = _configuration["Gemini:Model"];
-            var fallbackModel = _configuration["Gemini:FallbackModel"];
-
-            // Models to try: main first, then fallback (if set and different)
-            var models = new List<string> { model };
-            if (!string.IsNullOrWhiteSpace(fallbackModel) && fallbackModel != model)
-            {
-                models.Add(fallbackModel);
-            }
-
             // Create Prompt
             var prompt = @"
 Analyze the following job description.
@@ -50,30 +38,75 @@ Job Description:
 
 " + request.JobDescription;
 
+            // 1. Try Gemini (main model, then fallback model)
+            var aiText = await TryGeminiAsync(prompt);
+
+            // 2. If Gemini failed, try Groq
+            if (aiText == null)
+            {
+                aiText = await TryOpenAICompatibleAsync(
+                    "Groq",
+                    _configuration["Groq:BaseUrl"],
+                    _configuration["Groq:ApiKey"],
+                    _configuration["Groq:Model"],
+                    prompt);
+            }
+
+            // 3. All providers failed
+            if (aiText == null)
+            {
+                throw new Exception("AI service is busy right now. Please try again in a minute.");
+            }
+
+            var analysis = JsonSerializer.Deserialize<AIAnalysisResponseDto>(
+                CleanJson(aiText),
+                new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+
+            if (analysis == null)
+            {
+                throw new Exception("Failed to parse AI response.");
+            }
+
+            return analysis;
+        }
+
+        // Gemini: main model -> fallback model, retry busy errors with backoff
+        private async Task<string> TryGeminiAsync(string prompt)
+        {
+            var apiKey = _configuration["Gemini:ApiKey"];
+            var model = _configuration["Gemini:Model"];
+            var fallbackModel = _configuration["Gemini:FallbackModel"];
+
+            if (string.IsNullOrWhiteSpace(apiKey) || string.IsNullOrWhiteSpace(model))
+            {
+                return null;
+            }
+
+            var models = new List<string> { model };
+            if (!string.IsNullOrWhiteSpace(fallbackModel) && fallbackModel != model)
+            {
+                models.Add(fallbackModel);
+            }
+
             var requestBody = new
             {
                 contents = new[]
-    {
-        new
-        {
-            parts = new[]
-            {
-                new
                 {
-                    text = prompt
+                    new
+                    {
+                        parts = new[]
+                        {
+                            new { text = prompt }
+                        }
+                    }
                 }
-            }
-        }
-    }
             };
 
-            // Convert object to JSON
             var json = JsonSerializer.Serialize(requestBody);
 
-            string responseJson = null;
-            bool success = false;
-
-            // Try each model; retry busy errors with backoff
             foreach (var currentModel in models)
             {
                 for (int attempt = 1; attempt <= 3; attempt++)
@@ -87,82 +120,121 @@ Job Description:
                     httpRequest.Content = new StringContent(json, Encoding.UTF8, "application/json");
 
                     var response = await _httpClient.SendAsync(httpRequest);
-                    responseJson = await response.Content.ReadAsStringAsync();
+                    var responseJson = await response.Content.ReadAsStringAsync();
 
                     if (response.IsSuccessStatusCode)
                     {
-                        success = true;
-                        break;
+                        var geminiResponse = JsonSerializer.Deserialize<GeminiResponse>(
+                            responseJson,
+                            new JsonSerializerOptions
+                            {
+                                PropertyNameCaseInsensitive = true
+                            });
+
+                        var text = geminiResponse?.Candidates?.FirstOrDefault()?
+                                                  .Content?.Parts?.FirstOrDefault()?.Text;
+
+                        if (!string.IsNullOrWhiteSpace(text))
+                        {
+                            return text;
+                        }
+
+                        break; // empty answer -> try next model
                     }
 
                     var status = (int)response.StatusCode;
                     Console.WriteLine($"Gemini {currentModel} attempt {attempt} failed ({status}): {responseJson}");
 
-                    // Busy / rate limited -> wait and retry
-                    if (status == 503 || status == 429)
+                    // Busy / rate limited -> wait and retry same model
+                    if ((status == 503 || status == 429) && attempt < 3)
                     {
-                        if (attempt < 3)
-                        {
-                            await Task.Delay(attempt * 2000);
-                        }
+                        await Task.Delay(attempt * 2000);
                         continue;
                     }
 
-                    // Model not available -> try next model
-                    if (status == 404)
-                    {
-                        break;
-                    }
-
-                    // Any other error (bad key, bad request) -> no point retrying
-                    throw new Exception("AI analysis failed. Please try again later.");
-                }
-
-                if (success)
-                {
-                    break;
+                    break; // other errors -> try next model
                 }
             }
 
-            if (!success)
+            return null;
+        }
+
+        // Any OpenAI-compatible provider (Groq, Mistral, OpenRouter...)
+        private async Task<string> TryOpenAICompatibleAsync(
+            string providerName, string baseUrl, string apiKey, string model, string prompt)
+        {
+            if (string.IsNullOrWhiteSpace(baseUrl) ||
+                string.IsNullOrWhiteSpace(apiKey) ||
+                string.IsNullOrWhiteSpace(model))
             {
-                throw new Exception("AI service is busy right now. Please try again in a minute.");
+                return null;
             }
 
-            // Deserialize Gemini response
-            var geminiResponse = JsonSerializer.Deserialize<GeminiResponse>(
-                responseJson,
-                new JsonSerializerOptions
+            var requestBody = new
+            {
+                model = model,
+                messages = new[]
                 {
-                    PropertyNameCaseInsensitive = true
-                });
+                    new { role = "user", content = prompt }
+                }
+            };
 
-            if (geminiResponse == null ||
-                geminiResponse.Candidates == null ||
-                geminiResponse.Candidates.Count == 0)
+            var json = JsonSerializer.Serialize(requestBody);
+
+            for (int attempt = 1; attempt <= 2; attempt++)
             {
-                throw new Exception("No response received from Gemini.");
+                using var httpRequest = new HttpRequestMessage(
+                    HttpMethod.Post,
+                    $"{baseUrl.TrimEnd('/')}/chat/completions");
+
+                httpRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+                httpRequest.Content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                var response = await _httpClient.SendAsync(httpRequest);
+                var responseJson = await response.Content.ReadAsStringAsync();
+
+                if (response.IsSuccessStatusCode)
+                {
+                    using var doc = JsonDocument.Parse(responseJson);
+                    return doc.RootElement
+                              .GetProperty("choices")[0]
+                              .GetProperty("message")
+                              .GetProperty("content")
+                              .GetString();
+                }
+
+                var status = (int)response.StatusCode;
+                Console.WriteLine($"{providerName} {model} attempt {attempt} failed ({status}): {responseJson}");
+
+                if ((status == 503 || status == 429) && attempt < 2)
+                {
+                    await Task.Delay(2000);
+                    continue;
+                }
+
+                return null;
             }
 
-            // Extract AI response text
-            var aiText = geminiResponse.Candidates[0]
-                                       .Content
-                                       .Parts[0]
-                                       .Text;
+            return null;
+        }
 
-            var analysis = JsonSerializer.Deserialize<AIAnalysisResponseDto>(
-     aiText,
-     new JsonSerializerOptions
-     {
-         PropertyNameCaseInsensitive = true
-     });
+        // Remove ```json ... ``` fences some models add
+        private static string CleanJson(string text)
+        {
+            text = text.Trim();
 
-            if (analysis == null)
+            if (text.StartsWith("```"))
             {
-                throw new Exception("Failed to parse Gemini response.");
+                var firstNewLine = text.IndexOf('\n');
+                var lastFence = text.LastIndexOf("```");
+
+                if (firstNewLine >= 0 && lastFence > firstNewLine)
+                {
+                    text = text.Substring(firstNewLine + 1, lastFence - firstNewLine - 1);
+                }
             }
 
-            return analysis;
+            return text.Trim();
         }
     }
 }
