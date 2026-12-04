@@ -24,20 +24,6 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
 }
 
-/* Let the dashboard use the full window (index.css limits #root to 1126px and centres text).
-   :has() keeps this to the dashboard only, so the Login page is unchanged. */
-#root:has(.dashboard-page) {
-  width: 100%;
-  max-width: none;
-  border-inline: 0;
-  text-align: left;
-}
-
-body:has(.dashboard-page) {
-  margin: 0;
-  background: #0b0e17;
-}
-
 .dashboard-page {
   --jt-bg: #0b0e17;
   --jt-nav: #0f1320;
@@ -53,7 +39,7 @@ body:has(.dashboard-page) {
   --jt-muted: #8a92ad;
   --jt-faint: #6b7390;
 
-  min-height: 100vh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   background: var(--jt-bg);
@@ -71,113 +57,11 @@ body:has(.dashboard-page) {
   box-sizing: border-box;
 }
 
-/* ---------- Navbar ---------- */
-.dashboard-navbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 32px;
-  background: var(--jt-nav);
-  border-bottom: 1px solid var(--jt-border);
-}
-
-.navbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--jt-accent);
-  color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-}
-
-.dashboard-page .navbar-title {
-  margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: normal;
-  color: var(--jt-text);
-}
-
-.navbar-subtitle {
-  margin: 0;
-  font-size: 12px;
-  color: var(--jt-muted);
-}
-
-.navbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.navbar-icon-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--jt-border-2);
-  background: #151a2b;
-  color: var(--jt-text-2);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.navbar-icon-btn:hover {
-  background: #1c2238;
-}
-
-.navbar-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  border: 1px solid var(--jt-border-2);
-  background: #2a2f4a;
-  display: grid;
-  place-items: center;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--jt-text);
-}
-
-.navbar-logout-btn {
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 10px;
-  border: 1px solid var(--jt-border-2);
-  background: transparent;
-  color: var(--jt-text);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.navbar-logout-btn:hover {
-  background: #151a2b;
-}
-
 /* ---------- Page layout ---------- */
 .dashboard-container {
   width: 100%;
   max-width: 1400px;
-  margin: 0 auto;
+  margin: 0;
   padding: 28px 32px 48px;
   display: flex;
   flex-direction: column;
@@ -267,10 +151,6 @@ body:has(.dashboard-page) {
   border: 1px solid var(--jt-border);
 }
 
-.dashboard-sidebar {
-  flex: 1 1 280px;
-  max-width: 340px;
-}
 
 .jobs-panel {
   flex: 999 1 460px;
@@ -280,11 +160,6 @@ body:has(.dashboard-page) {
   gap: 16px;
 }
 
-.ai-panel {
-  flex: 1 1 340px;
-  max-width: 420px;
-}
-
 /* On narrower screens the side columns take the full width */
 @media (max-width: 900px) {
   .dashboard-sidebar,
@@ -292,8 +167,7 @@ body:has(.dashboard-page) {
     max-width: none;
   }
 
-  .dashboard-container,
-  .dashboard-navbar {
+  .dashboard-container {
     padding-left: 16px;
     padding-right: 16px;
   }
@@ -433,4 +307,134 @@ body:has(.dashboard-page) {
   background: var(--jt-accent);
   color: #fff;
   font-weight: 600;
+}
+
+/* ---------- Header row ---------- */
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.add-job-btn {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--jt-accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.add-job-btn:hover { background: var(--jt-accent-hover); }
+
+.dashboard-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #3a1d24;
+  color: #fca5a5;
+}
+
+/* ---------- Right column ---------- */
+.side-column {
+  flex: 1 1 300px;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.side-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.side-link {
+  font-size: 13px;
+  color: #b4a3ff;
+  text-decoration: none;
+}
+
+.side-link:hover { color: #d3c8ff; }
+
+.breakdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breakdown-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--jt-text-2);
+  margin-bottom: 6px;
+}
+
+.breakdown-count { color: var(--jt-muted); }
+
+.breakdown-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--jt-border);
+  overflow: hidden;
+}
+
+.breakdown-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.ai-card {
+  background: linear-gradient(#17142b, #121726);
+  border-color: #2e2650;
+}
+
+.ai-card-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c9b8ff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ai-card-text {
+  margin: 10px 0 14px;
+  line-height: 1.5;
+  color: var(--jt-text-2);
+}
+
+.ai-card-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--jt-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ai-card-btn:hover { background: var(--jt-accent-hover); }
+
+@media (max-width: 900px) {
+  .side-column { max-width: none; }
 }

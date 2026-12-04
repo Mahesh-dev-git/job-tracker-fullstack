@@ -1,30 +1,18 @@
 import "./Dashboard.css";
 import { useEffect, useState } from "react";
-import API from "../services/api";
+import { Link } from "react-router-dom";
 import JobForm from "../components/JobForm";
 import JobList from "../components/JobList";
-import { useNavigate } from "react-router-dom";
-import AIAnalyzer from "../components/AIAnalyzer";
+import Modal from "../components/common/Modal";
+import { getUser } from "../utils/auth";
+import { getErrorMessage } from "../utils/apiError";
+import { STATUSES, STATUS_COLORS } from "../constants/jobStatuses";
+import { getJobs, getAllJobs, createJob, updateJob, deleteJob } from "../services/jobService";
 
-const STATUSES = ["Applied", "Interview", "Offer", "Rejected", "Closed"];
-
-// Reads the email from the JWT and turns "mahesh.sk@gmail.com" into "Mahesh"
-const getUserName = () => {
-  try {
-    const token = localStorage.getItem("token");
-    if (!token) return "";
-    const payload = JSON.parse(
-      atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
-    );
-    const email =
-      payload.email ||
-      payload["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"] ||
-      "";
-    const name = email.split("@")[0].split(/[._-]/)[0];
-    return name ? name.charAt(0).toUpperCase() + name.slice(1) : "";
-  } catch {
-    return "";
-  }
+// Turns "mahesh.sk@gmail.com" into "Mahesh"
+const getDisplayName = (email) => {
+  const name = (email || "").split("@")[0].split(/[._-]/)[0];
+  return name ? name.charAt(0).toUpperCase() + name.slice(1) : "";
 };
 
 const getGreeting = () => {
@@ -34,16 +22,20 @@ const getGreeting = () => {
   return "Good evening";
 };
 
+const sameStatus = (a, b) => (a || "").toLowerCase() === (b || "").toLowerCase();
+
 function Dashboard() {
   const [jobs, setJobs] = useState([]);
-  const [allJobs, setAllJobs] = useState([]); // used only for summary cards + total count
+  const [allJobs, setAllJobs] = useState([]); // used for stats, breakdown and totals
   const [editJob, setEditJob] = useState(null);
+  const [showForm, setShowForm] = useState(false);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [page, setPage] = useState(1);
+  const [error, setError] = useState("");
   const pageSize = 5;
-  const navigate = useNavigate();
-  const userName = getUserName();
+
+  const userName = getDisplayName(getUser()?.email);
   const greeting = userName ? `${getGreeting()}, ${userName}` : getGreeting();
 
   useEffect(() => {
@@ -56,22 +48,17 @@ function Dashboard() {
 
   const fetchJobs = async () => {
     try {
-      const res = await API.get(
-        `/jobs?search=${search}&status=${statusFilter}&page=${page}&pageSize=${pageSize}`
-      );
-      setJobs(res.data);
-    } catch (error) {
-      console.error(error);
+      setJobs(await getJobs({ search, status: statusFilter, page, pageSize }));
+    } catch (err) {
+      setError(getErrorMessage(err, "Could not load applications."));
     }
   };
 
-  // Loads all of the user's jobs (same /jobs API, large page size) for the stats and totals
   const fetchSummary = async () => {
     try {
-      const res = await API.get(`/jobs?page=1&pageSize=1000`);
-      setAllJobs(res.data);
-    } catch (error) {
-      console.error(error);
+      setAllJobs(await getAllJobs());
+    } catch (err) {
+      setError(getErrorMessage(err, "Could not load your summary."));
     }
   };
 
@@ -80,59 +67,59 @@ function Dashboard() {
     fetchSummary();
   };
 
-  const createJob = async (jobData) => {
-    try {
-      if (editJob) {
-        await updateJob(editJob.id, jobData);
-        setEditJob(null);
-      } else {
-        await API.post("/jobs", jobData);
-      }
-
-      refreshAll();
-    } catch (error) {
-      console.error(error);
-      alert("Failed");
-    }
-  };
-
-  const deleteJob = async (Id) => {
-    try {
-      await API.delete(`/jobs/${Id}`);
-      refreshAll();
-    } catch (error) {
-      console.error("FULL ERROR:", error);
-      alert(
-        error.response?.data?.message ||
-          JSON.stringify(error.response?.data) ||
-          "Delete failed"
-      );
-    }
+  // ---- Add / edit (modal) ----
+  const openAddForm = () => {
+    setEditJob(null);
+    setShowForm(true);
   };
 
   const handleEdit = (job) => {
     setEditJob(job);
+    setShowForm(true);
   };
 
-  const cancelEdit = () => {
+  const closeForm = () => {
+    setShowForm(false);
     setEditJob(null);
   };
 
-  const updateJob = async (id, jobData) => {
+  const handleSave = async (jobData) => {
     try {
-      await API.put(`/jobs/${id}`, jobData);
+      setError("");
+      if (editJob) {
+        await updateJob(editJob.id, jobData);
+      } else {
+        await createJob(jobData);
+      }
+      closeForm();
       refreshAll();
-    } catch (error) {
-      console.error(error);
-      alert("Update failed");
+    } catch (err) {
+      setError(getErrorMessage(err, "Could not save the job."));
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/");
+  const handleUpdate = async (id, jobData) => {
+    try {
+      setError("");
+      await updateJob(id, jobData);
+      closeForm();
+      refreshAll();
+    } catch (err) {
+      setError(getErrorMessage(err, "Could not update the job."));
+    }
   };
 
+  const handleDelete = async (id) => {
+    try {
+      setError("");
+      await deleteJob(id);
+      refreshAll();
+    } catch (err) {
+      setError(getErrorMessage(err, "Could not delete the job."));
+    }
+  };
+
+  // ---- Filters ----
   const handleSearch = (value) => {
     setSearch(value);
     setPage(1);
@@ -143,27 +130,35 @@ function Dashboard() {
     setPage(1);
   };
 
-  // ---- Summary numbers (from allJobs) ----
-  const countBy = (status) =>
-    allJobs.filter((j) => (j.status || "").toLowerCase() === status.toLowerCase()).length;
+  // ---- Derived numbers (calculated, not stored) ----
+  const countBy = (status) => allJobs.filter((j) => sameStatus(j.status, status)).length;
+  const total = allJobs.length;
+  const interviewRate = total
+    ? Math.round(((countBy("Interview") + countBy("Offer")) / total) * 100)
+    : 0;
 
   const stats = [
-    { label: "Total applications", value: allJobs.length, dot: "dot-total" },
+    { label: "Total applications", value: total, dot: "dot-total" },
     { label: "Applied", value: countBy("Applied"), dot: "dot-applied" },
     { label: "Interviews", value: countBy("Interview"), dot: "dot-interview" },
     { label: "Offers", value: countBy("Offer"), dot: "dot-offer" },
     { label: "Rejected", value: countBy("Rejected"), dot: "dot-rejected" },
+    { label: "Interview rate", value: `${interviewRate}%`, dot: "dot-total" },
   ];
 
-  // ---- Total for current search/filter (same rules as the API) ----
+  const breakdown = STATUSES.map((status) => {
+    const count = countBy(status);
+    return { status, count, percent: total ? Math.round((count / total) * 100) : 0 };
+  });
+
+  // ---- Pagination (same rules as the API) ----
   const filteredTotal = allJobs.filter((j) => {
     const s = search.toLowerCase();
     const matchSearch =
       !s ||
       (j.company || "").toLowerCase().includes(s) ||
       (j.position || "").toLowerCase().includes(s);
-    const matchStatus =
-      !statusFilter || (j.status || "").toLowerCase() === statusFilter.toLowerCase();
+    const matchStatus = !statusFilter || sameStatus(j.status, statusFilter);
     return matchSearch && matchStatus;
   }).length;
 
@@ -174,33 +169,23 @@ function Dashboard() {
 
   return (
     <div className="dashboard-page">
-      <nav className="dashboard-navbar">
-        <div className="navbar-brand">
-          <div className="brand-mark">JT</div>
-          <div>
-            <h1 className="navbar-title">Job Tracker</h1>
-            <p className="navbar-subtitle">Career pipeline overview</p>
-          </div>
-        </div>
-        <div className="navbar-actions">
-          <button className="navbar-icon-btn" aria-label="Notifications">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-            </svg>
-          </button>
-           <div className="navbar-avatar" aria-label="Profile">{(userName || "U").charAt(0)}</div>
-          <button className="navbar-logout-btn" onClick={handleLogout}>Logout</button>
-        </div>
-      </nav>
-
       <main className="dashboard-container">
-        <div className="dashboard-heading">
-              <h2 className="page-title">{greeting}</h2>
-          <p className="page-subtitle">
-            Track every application and check each job description against your skills.
-          </p>
+        <div className="dashboard-header">
+          <div className="dashboard-heading">
+            <h1 className="page-title">{greeting}</h1>
+            <p className="page-subtitle">
+              Track every application and check each job description against your skills.
+            </p>
+          </div>
+          <button className="add-job-btn" onClick={openAddForm}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add job
+          </button>
         </div>
+
+        {error && <p className="dashboard-error" role="alert">{error}</p>}
 
         <section className="stats-grid" aria-label="Pipeline summary">
           {stats.map((s) => (
@@ -215,21 +200,11 @@ function Dashboard() {
         </section>
 
         <div className="dashboard-grid">
-          <aside className="dashboard-sidebar card-panel">
-            <JobForm
-              onCreate={createJob}
-              editJob={editJob}
-              onUpdate={updateJob}
-              onCancel={cancelEdit}
-              statuses={STATUSES}
-            />
-          </aside>
-
           <section className="jobs-panel card-panel" aria-label="Applications">
             <div className="panel-header">
               <div className="panel-header-left">
                 <h2 className="panel-title">Applications</h2>
-                <span className="panel-badge">{allJobs.length} total</span>
+                <span className="panel-badge">{total} total</span>
               </div>
 
               <div className="filters">
@@ -260,18 +235,14 @@ function Dashboard() {
               </div>
             </div>
 
-            <JobList jobs={jobs} onDelete={deleteJob} onEdit={handleEdit} />
+            <JobList jobs={jobs} onDelete={handleDelete} onEdit={handleEdit} />
 
             <div className="pagination">
               <span className="pagination-info">
                 Showing {from}–{to} of {filteredTotal}
               </span>
               <div className="pagination-buttons">
-                <button
-                  className="page-btn"
-                  onClick={() => setPage(page - 1)}
-                  disabled={page === 1}
-                >
+                <button className="page-btn" onClick={() => setPage(page - 1)} disabled={page === 1}>
                   Prev
                 </button>
                 {pageNumbers.map((n) => (
@@ -284,22 +255,62 @@ function Dashboard() {
                     {n}
                   </button>
                 ))}
-                <button
-                  className="page-btn"
-                  onClick={() => setPage(page + 1)}
-                  disabled={page >= totalPages}
-                >
+                <button className="page-btn" onClick={() => setPage(page + 1)} disabled={page >= totalPages}>
                   Next
                 </button>
               </div>
             </div>
           </section>
 
-          <aside className="ai-panel card-panel">
-            <AIAnalyzer />
-          </aside>
+          <div className="side-column">
+            <section className="card-panel" aria-label="Pipeline breakdown">
+              <div className="side-card-header">
+                <h2 className="panel-title">Pipeline</h2>
+                <Link to="/applications" className="side-link">Open board →</Link>
+              </div>
+              <ul className="breakdown-list">
+                {breakdown.map((b) => (
+                  <li key={b.status} className="breakdown-row">
+                    <div className="breakdown-top">
+                      <span>{b.status}</span>
+                      <span className="breakdown-count">{b.count}</span>
+                    </div>
+                    <div className="breakdown-track">
+                      <div
+                        className="breakdown-fill"
+                        style={{ width: `${b.percent}%`, background: STATUS_COLORS[b.status] }}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="card-panel ai-card" aria-label="AI tools">
+              <div className="ai-card-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />
+                </svg>
+                AI tools
+              </div>
+              <p className="ai-card-text">
+                Paste a job description to see the skills it asks for and how well you match.
+              </p>
+              <Link to="/ai/jd-analyzer" className="ai-card-btn">Analyze a JD</Link>
+            </section>
+          </div>
         </div>
       </main>
+
+      <Modal open={showForm} onClose={closeForm} label={editJob ? "Edit job" : "Add job"}>
+        <JobForm
+          onCreate={handleSave}
+          editJob={editJob}
+          onUpdate={handleUpdate}
+          onCancel={closeForm}
+          statuses={STATUSES}
+        />
+      </Modal>
     </div>
   );
 }

@@ -3,12 +3,104 @@
   "WorkspaceRootPath": "D:\\Job-Tracker\\JobTrackerAPI\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\services\\adminservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:services\\adminservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\interface\\iadminservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:interface\\iadminservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\admindtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\admindtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\migrations\\20261204101829_adduserisactive.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:migrations\\20261204101829_adduserisactive.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\interface\\iaiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:interface\\iaiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\migrations\\20260624093024_initialpostgres.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:migrations\\20260624093024_initialpostgres.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\migrations\\20260624093024_initialpostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:migrations\\20260624093024_initialpostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\services\\aiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:services\\aiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\interface\\ijobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:interface\\ijobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\jobdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\jobdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\models\\job.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:models\\job.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\services\\jobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:services\\jobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\controllers\\jobscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:controllers\\jobscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\jobdescriptionrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\jobdescriptionrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\aianalysisresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\aianalysisresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
@@ -22,72 +114,16 @@
       "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:jobtrackerapi.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\jobtrackerapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
       "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:jobtrackerapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\jobdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\jobdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\controllers\\jobscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:controllers\\jobscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\interface\\ijobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:interface\\ijobservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\services\\aiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:services\\aiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\models\\gemini\\geminiresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:models\\gemini\\geminiresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\interface\\iaiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:interface\\iaiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\models\\openai\\openairesponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:models\\openai\\openairesponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\aianalysisresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\aianalysisresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\dtos\\jobdescriptionrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:dtos\\jobdescriptionrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|d:\\job-tracker\\jobtrackerapi\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B3C3F0E9-0930-42AA-B7C0-007A39019E93}|JobTrackerAPI.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -97,17 +133,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAE0AAAAAAAAAAAAAAGEAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACIAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-04T06:36:27.619Z",
               "IsPinned": true,
@@ -116,68 +152,84 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "appsettings.Development.json",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\appsettings.Development.json",
-              "RelativeDocumentMoniker": "appsettings.Development.json",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\appsettings.Development.json",
-              "RelativeToolTip": "appsettings.Development.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-30T09:54:16.404Z",
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAIwEIAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T10:30:41.761Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "Controllers\\AuthController.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAQwCsAAAAhAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "AdminService.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\AdminService.cs",
+              "RelativeDocumentMoniker": "Services\\AdminService.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\AdminService.cs",
+              "RelativeToolTip": "Services\\AdminService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABgAAABBAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-17T11:13:29.375Z"
+              "WhenOpened": "2026-12-04T10:26:14.281Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "User.cs",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Models\\User.cs",
-              "RelativeDocumentMoniker": "Models\\User.cs",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Models\\User.cs",
-              "RelativeToolTip": "Models\\User.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "IAdminService.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Interface\\IAdminService.cs",
+              "RelativeDocumentMoniker": "Interface\\IAdminService.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Interface\\IAdminService.cs",
+              "RelativeToolTip": "Interface\\IAdminService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-03T13:15:37.181Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-07-08T11:00:05.528Z",
+              "WhenOpened": "2026-12-04T10:25:18.259Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "JobTrackerAPI.csproj",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\JobTrackerAPI.csproj",
-              "RelativeDocumentMoniker": "JobTrackerAPI.csproj",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\JobTrackerAPI.csproj",
-              "RelativeToolTip": "JobTrackerAPI.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-04-17T05:50:00.601Z"
+              "Title": "AdminDtos.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\AdminDtos.cs",
+              "RelativeDocumentMoniker": "DTOs\\AdminDtos.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\AdminDtos.cs",
+              "RelativeToolTip": "DTOs\\AdminDtos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T10:23:27.519Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 7,
+              "Title": "20261204101829_AddUserIsActive.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Migrations\\20261204101829_AddUserIsActive.cs",
+              "RelativeDocumentMoniker": "Migrations\\20261204101829_AddUserIsActive.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Migrations\\20261204101829_AddUserIsActive.cs",
+              "RelativeToolTip": "Migrations\\20261204101829_AddUserIsActive.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T10:18:43.362Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "20260624093024_InitialPostgres.Designer.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Migrations\\20260624093024_InitialPostgres.Designer.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260624093024_InitialPostgres.Designer.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Migrations\\20260624093024_InitialPostgres.Designer.cs",
+              "RelativeToolTip": "Migrations\\20260624093024_InitialPostgres.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T10:11:19.361Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "AIController.cs",
               "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\AIController.cs",
               "RelativeDocumentMoniker": "Controllers\\AIController.cs",
@@ -185,59 +237,64 @@
               "RelativeToolTip": "Controllers\\AIController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T11:45:25.938Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "JobTrackerAPI",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\JobTrackerAPI.csproj",
-              "RelativeDocumentMoniker": "JobTrackerAPI.csproj",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\JobTrackerAPI.csproj",
-              "RelativeToolTip": "JobTrackerAPI.csproj",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-07-08T11:08:21.946Z",
+              "WhenOpened": "2026-07-08T11:45:25.938Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "secrets.json",
-              "DocumentMoniker": "C:\\Users\\Mahesh\\AppData\\Roaming\\Microsoft\\UserSecrets\\baf829ee-3806-499e-b0f6-09b9ad8ec0b1\\secrets.json",
-              "ToolTip": "C:\\Users\\Mahesh\\AppData\\Roaming\\Microsoft\\UserSecrets\\baf829ee-3806-499e-b0f6-09b9ad8ec0b1\\secrets.json",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABwAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-01T11:32:49.389Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "JobService.cs",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\JobService.cs",
-              "RelativeDocumentMoniker": "Services\\JobService.cs",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\JobService.cs",
-              "RelativeToolTip": "Services\\JobService.cs",
-              "ViewState": "AgIAAEQAAAAAAAAAAAAIwFMAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAowEQAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-04T12:55:39.811Z",
+              "WhenOpened": "2026-04-17T11:13:29.375Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "RegisterDto.cs",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\RegisterDto.cs",
-              "RelativeDocumentMoniker": "DTOs\\RegisterDto.cs",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\RegisterDto.cs",
-              "RelativeToolTip": "DTOs\\RegisterDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "DocumentIndex": 11,
+              "Title": "20260624093024_InitialPostgres.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Migrations\\20260624093024_InitialPostgres.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260624093024_InitialPostgres.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Migrations\\20260624093024_InitialPostgres.cs",
+              "RelativeToolTip": "Migrations\\20260624093024_InitialPostgres.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAQwDgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-17T11:12:22.331Z"
+              "WhenOpened": "2026-12-04T10:06:52.509Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
+              "Title": "AppDbContextModelSnapshot.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Migrations\\AppDbContextModelSnapshot.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeToolTip": "Migrations\\AppDbContextModelSnapshot.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAgwFIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T10:06:49.39Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Job.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Models\\Job.cs",
+              "RelativeDocumentMoniker": "Models\\Job.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Models\\Job.cs",
+              "RelativeToolTip": "Models\\Job.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T09:07:34.198Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "JobDto.cs",
               "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\JobDto.cs",
               "RelativeDocumentMoniker": "DTOs\\JobDto.cs",
@@ -245,19 +302,34 @@
               "RelativeToolTip": "DTOs\\JobDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T11:14:06.11Z"
+              "WhenOpened": "2026-12-01T11:14:06.11Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "JobsController.cs",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\JobsController.cs",
-              "RelativeDocumentMoniker": "Controllers\\JobsController.cs",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\JobsController.cs",
-              "RelativeToolTip": "Controllers\\JobsController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAbAAAAAAAAAA==",
+              "DocumentIndex": 9,
+              "Title": "IAIService.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Interface\\IAIService.cs",
+              "RelativeDocumentMoniker": "Interface\\IAIService.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Interface\\IAIService.cs",
+              "RelativeToolTip": "Interface\\IAIService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-25T07:21:50.051Z"
+              "WhenOpened": "2026-07-08T11:38:01.349Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Models\\User.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Models\\User.cs",
+              "RelativeToolTip": "Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-03T13:15:37.181Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -269,19 +341,47 @@
               "RelativeToolTip": "Interface\\IJobService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-25T07:28:40.283Z"
+              "WhenOpened": "2026-05-25T07:28:40.283Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "LoginDto.cs",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\LoginDto.cs",
-              "RelativeDocumentMoniker": "DTOs\\LoginDto.cs",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\LoginDto.cs",
-              "RelativeToolTip": "DTOs\\LoginDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
+              "DocumentIndex": 13,
+              "Title": "AIService.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\AIService.cs",
+              "RelativeDocumentMoniker": "Services\\AIService.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\AIService.cs",
+              "RelativeToolTip": "Services\\AIService.cs",
+              "ViewState": "AgIAANcAAAAAAAAAAAAIwO8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-17T11:12:56.023Z"
+              "WhenOpened": "2026-07-08T11:40:40.949Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "JobService.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\JobService.cs",
+              "RelativeDocumentMoniker": "Services\\JobService.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\JobService.cs",
+              "RelativeToolTip": "Services\\JobService.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAIwFwAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-04T12:55:39.811Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-07-08T11:00:05.528Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -293,11 +393,12 @@
               "RelativeToolTip": "DTOs\\JobDescriptionRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T11:34:05.682Z"
+              "WhenOpened": "2026-07-08T11:34:05.682Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 21,
               "Title": "AIAnalysisResponseDto.cs",
               "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\AIAnalysisResponseDto.cs",
               "RelativeDocumentMoniker": "DTOs\\AIAnalysisResponseDto.cs",
@@ -305,35 +406,109 @@
               "RelativeToolTip": "DTOs\\AIAnalysisResponseDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T11:35:26.686Z"
+              "WhenOpened": "2026-07-08T11:35:26.686Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "IAIService.cs",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Interface\\IAIService.cs",
-              "RelativeDocumentMoniker": "Interface\\IAIService.cs",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Interface\\IAIService.cs",
-              "RelativeToolTip": "Interface\\IAIService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 19,
+              "Title": "JobsController.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\JobsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\JobsController.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Controllers\\JobsController.cs",
+              "RelativeToolTip": "Controllers\\JobsController.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAwwCkAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T11:38:01.349Z"
+              "WhenOpened": "2026-05-25T07:21:50.051Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "AIService.cs",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\AIService.cs",
-              "RelativeDocumentMoniker": "Services\\AIService.cs",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Services\\AIService.cs",
-              "RelativeToolTip": "Services\\AIService.cs",
-              "ViewState": "AgIAAHgAAAAAAAAAAAAowBIAAAArAAAAAAAAAA==",
+              "DocumentIndex": 22,
+              "Title": "RegisterDto.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\RegisterDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\RegisterDto.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\RegisterDto.cs",
+              "RelativeToolTip": "DTOs\\RegisterDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T11:40:40.949Z"
+              "WhenOpened": "2026-04-17T11:12:22.331Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 23,
+              "Title": "LoginDto.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\LoginDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\LoginDto.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\DTOs\\LoginDto.cs",
+              "RelativeToolTip": "DTOs\\LoginDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-17T11:12:56.023Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T06:54:39.669Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "secrets.json",
+              "DocumentMoniker": "C:\\Users\\Mahesh\\AppData\\Roaming\\Microsoft\\UserSecrets\\baf829ee-3806-499e-b0f6-09b9ad8ec0b1\\secrets.json",
+              "ToolTip": "C:\\Users\\Mahesh\\AppData\\Roaming\\Microsoft\\UserSecrets\\baf829ee-3806-499e-b0f6-09b9ad8ec0b1\\secrets.json",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABwAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-01T11:32:49.389Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "JobTrackerAPI",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\JobTrackerAPI.csproj",
+              "RelativeDocumentMoniker": "JobTrackerAPI.csproj",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\JobTrackerAPI.csproj",
+              "RelativeToolTip": "JobTrackerAPI.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-07-08T11:08:21.946Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "JobTrackerAPI.csproj",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\JobTrackerAPI.csproj",
+              "RelativeDocumentMoniker": "JobTrackerAPI.csproj",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\JobTrackerAPI.csproj",
+              "RelativeToolTip": "JobTrackerAPI.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-04-17T05:50:00.601Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-30T09:54:16.404Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
               "Title": "OpenAIResponse.cs",
               "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Models\\OpenAI\\OpenAIResponse.cs",
               "RelativeDocumentMoniker": "Models\\OpenAI\\OpenAIResponse.cs",
@@ -345,7 +520,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 29,
               "Title": "GeminiResponse.cs",
               "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Models\\Gemini\\GeminiResponse.cs",
               "RelativeDocumentMoniker": "Models\\Gemini\\GeminiResponse.cs",
@@ -354,18 +529,6 @@
               "ViewState": "AgIAAAUAAAAAAAAAAAAQwBwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-14T12:06:33.809Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "AppDbContext.cs",
-              "DocumentMoniker": "D:\\Job-Tracker\\JobTrackerAPI\\Data\\AppDbContext.cs",
-              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
-              "ToolTip": "D:\\Job-Tracker\\JobTrackerAPI\\Data\\AppDbContext.cs",
-              "RelativeToolTip": "Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAowBAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-16T06:54:39.669Z"
             }
           ]
         }
