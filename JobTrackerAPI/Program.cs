@@ -26,6 +26,7 @@ var builder = WebApplication.CreateBuilder(args);
 });
 
 builder.Services.AddScoped<IJobService, JobService>();
+builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddHttpClient<IAIService, AIService>();
 
 builder.Services.AddHttpClient();

@@ -51,7 +51,7 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Login(LoginDto dto)
     {
         var email = dto.Email.Trim().ToLower();
-        var user = _context.Users.FirstOrDefault(u => u.Email == email);
+        var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
 
         if (user == null)
             return Unauthorized("Invalid credentials");
@@ -60,6 +60,9 @@ public class AuthController : ControllerBase
 
         if (!isValid)
             return Unauthorized("Invalid credentials");
+
+        if (!user.IsActive)
+            return StatusCode(403, "Your account is disabled. Please contact the administrator.");
 
         var token = GenerateToken(user);
 
@@ -71,7 +74,8 @@ public class AuthController : ControllerBase
         var claims = new[]
         {
         new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-        new Claim(ClaimTypes.Email, user.Email)
+        new Claim(ClaimTypes.Email, user.Email),
+        new Claim(ClaimTypes.Role, user.Role ?? "User")
     };
 
         var key = new SymmetricSecurityKey(
